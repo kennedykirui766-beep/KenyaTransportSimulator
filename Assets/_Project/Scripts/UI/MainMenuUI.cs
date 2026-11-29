@@ -1,37 +1,38 @@
 using UnityEngine;
 using UnityEngine.UI;
-using KTS.Core;
+using UnityEngine.SceneManagement; // Use SceneManager directly
 
 namespace KTS.UI
 {
     public class MainMenuUI : MonoBehaviour
     {
-        public Button playButton;
-        public Button quitButton;
-
         void Start()
         {
-            // Add click listeners to the buttons
-            playButton.onClick.AddListener(OnPlayClicked);
-            quitButton.onClick.AddListener(OnQuitClicked);
-        }
+            Debug.Log("Main Menu Script Initialized");
 
-        void OnPlayClicked()
-        {
-            Debug.Log("Loading Garage...");
-            // We will load the Garage scene
-            SceneLoader.Instance.LoadScene("Garage");
-        }
+            // Find all buttons in the scene
+            Button[] allButtons = FindObjectsByType<Button>(FindObjectsSortMode.None);
 
-        void OnQuitClicked()
-        {
-            Debug.Log("Quitting Game...");
-            Application.Quit();
-            
-            // This stops play mode in the Unity Editor
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#endif
+            foreach (Button btn in allButtons)
+            {
+                if (btn.name == "PlayButton")
+                {
+                    btn.onClick.AddListener(() => {
+                        Debug.Log("Play Button Clicked! Loading Garage...");
+                        SceneManager.LoadScene("Garage"); // Direct load
+                    });
+                }
+                else if (btn.name == "QuitButton")
+                {
+                    btn.onClick.AddListener(() => {
+                        Debug.Log("Quit Button Clicked!");
+                        Application.Quit();
+                        #if UNITY_EDITOR
+                        UnityEditor.EditorApplication.isPlaying = false;
+                        #endif
+                    });
+                }
+            }
         }
     }
 }
