@@ -406,7 +406,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52f1d889fffd231469e69774d3a948fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  skipMenuForTesting: 0
+  skipMenuForTesting: 1
 --- !u!4 &1480306827
 Transform:
   m_ObjectHideFlags: 0
